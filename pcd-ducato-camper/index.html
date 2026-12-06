@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camper su Fiat Ducato 250 · PCD 5×118 o 5×130?</title>
+<meta name="description" content="Camper su Fiat Ducato tipo 250: con le sole misure da 15 sul libretto il PCD è 5×118 (mozzo 71,1 mm). Se c'è anche il 16, misura il diametro del mozzo: 71,1 mm = 5×118, 78,1 mm = 5×130.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Camper su Ducato 250: 5×118 o 5×130?">
+<meta property="og:description" content="Il libretto non sempre lo dice. Il mozzo sì: scopri il PCD in due tocchi.">
+<meta property="og:image" content="https://stefanoserafin.github.io/mak-promo/pcd-ducato-camper/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://stefanoserafin.github.io/mak-promo/pcd-ducato-camper/">
+<meta name="theme-color" content="#da2128">
+<link rel="apple-touch-icon" href="icona.png">
+<style>
+:root{
+  --red:#da2128; --ink:#14161a; --mute:#5d626b; --card:#f3f4f6; --line:#e2e4e8; --bg:#fff; --verde:#25d366;
+  --titolo:"DIN Condensed","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;
+  --testo:"Avenir Next",-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--testo);font-size:16px;line-height:1.4}
+body{padding-top:calc(56px + env(safe-area-inset-top));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:540px;margin:0 auto;overflow:hidden}
+h2{font-family:var(--titolo);font-weight:700;font-size:32px;letter-spacing:.5px;margin:0 0 4px;text-transform:uppercase;line-height:1}
+h2 em{font-style:normal;color:var(--red)}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+section{padding:28px 16px 6px}
+
+.hero{position:relative;overflow:hidden;line-height:0}
+.hero img{width:100%;height:auto;display:block}
+.hero::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:riflesso 5s 1s infinite}
+@keyframes riflesso{0%{left:-60%}35%,100%{left:130%}}
+
+.avviso{position:fixed;top:0;left:0;right:0;z-index:25;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;line-height:1.3;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .35s}
+.avviso span{max-width:470px}
+.avviso i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;animation:giu 1.6s infinite}
+@keyframes giu{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.avviso.via{transform:translateY(-110%)}
+#secVeicolo,#secOrdine{scroll-margin-top:10px}
+
+/* scelta veicolo: radio + label (tocco sicuro su iPhone) */
+.veicoli{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.veicoli input{position:absolute;opacity:0;pointer-events:none}
+.veicoli label{display:block;background:var(--card);border:2px solid transparent;border-radius:14px;padding:12px 12px 10px;cursor:pointer}
+.veicoli label svg{width:100%;height:58px;display:block;margin-bottom:6px}
+.veicoli label b{display:block;font-family:var(--titolo);font-size:26px;line-height:1;text-transform:uppercase;padding-top:3px}
+.veicoli label small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.veicoli input:checked + label{border-color:var(--red);background:#fff;box-shadow:0 6px 16px rgba(218,33,40,.18)}
+.esito{margin-top:14px;border-radius:16px;padding:16px;display:none;background:var(--red);color:#fff}
+.esito.si{display:block}
+.esito b{display:block;font-family:var(--titolo);font-size:28px;line-height:1;text-transform:uppercase;padding-top:3px}
+.esito p{margin:8px 0 0;font-size:15px}
+.esito a{display:inline-block;margin-top:10px;font-weight:700;background:#fff;color:var(--red);text-decoration:none;border-radius:12px;padding:10px 14px}
+.altro{font-size:14px;color:var(--mute);margin:12px 0 0}
+
+/* ordine */
+.card{background:var(--card);border-radius:16px;padding:6px 14px 14px}
+.riga{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.riga img{width:84px;height:84px;object-fit:contain;display:block}
+.riga h3{margin:0;font-family:var(--titolo);font-size:24px;line-height:1;text-transform:uppercase;padding-top:3px}
+.riga .c{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.3px}
+.riga .p{font-size:13px;color:var(--mute)}
+.qta{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px}
+.qta button{width:38px;height:46px;border:0;background:none;color:var(--ink);font-size:22px}
+.qta input{width:42px;height:46px;border:0;background:none;color:var(--ink);text-align:center;font-family:var(--titolo);font-size:26px;padding:5px 0 0;-moz-appearance:textfield}
+.qta input::-webkit-outer-spin-button,.qta input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.riga.on .qta{border-color:var(--red)}
+.totale{margin-top:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.totale span{font-size:13px;color:var(--mute);line-height:1.3}
+.totale b{font-family:var(--titolo);font-size:36px;line-height:1;white-space:nowrap}
+.veloci{display:flex;gap:8px;margin-top:12px}
+.veloci button{flex:1 1 0;white-space:nowrap;font:inherit;font-weight:600;font-size:14px;border-radius:12px;padding:11px 6px;border:1px dashed #b9bdc4;background:#fff;color:var(--ink)}
+input[type=text]{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+label.f{display:block;font-size:13px;color:var(--mute);margin:16px 0 6px;text-transform:uppercase;letter-spacing:1px}
+.nota{font-size:13px;color:var(--mute);margin-top:8px}
+.salta{animation:salta .45s}
+@keyframes salta{30%{transform:scale(1.03)}60%{transform:scale(.99)}}
+
+/* come funziona */
+.passi{list-style:none;margin:0;padding:0;counter-reset:p}
+.passi li{counter-increment:p;position:relative;padding:12px 0 12px 54px;border-bottom:1px solid var(--line);font-size:15px}
+.passi li::before{content:counter(p);position:absolute;left:0;top:10px;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;
+  font-family:var(--titolo);font-size:24px;display:flex;align-items:center;justify-content:center;padding-top:3px}
+.passi li b{display:block;font-family:var(--titolo);font-size:22px;line-height:1;text-transform:uppercase;padding-top:2px}
+.store{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.store a{display:flex;align-items:center;gap:10px;background:#000;color:#fff;text-decoration:none;border-radius:12px;padding:10px 12px}
+.store svg{width:26px;height:26px;fill:#fff;flex:none}
+.store span{font-weight:700;font-size:18px;line-height:1.1}
+.store small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.perche{background:var(--ink);color:#fff;border-radius:16px;padding:16px;margin-top:16px}
+.perche b{display:block;font-family:var(--titolo);font-size:26px;line-height:1;text-transform:uppercase;padding-top:3px;color:#fff}
+.perche b em{font-style:normal;color:var(--red)}
+.perche p{margin:8px 0 0;font-size:15px;opacity:.9}
+.dati{width:100%;border-collapse:collapse;font-size:15px}
+.dati td{padding:10px 0;border-bottom:1px solid var(--line)}
+.dati td:last-child{text-align:right;font-weight:600}
+
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:14px;padding:15px 10px;font-weight:600}
+.btn.b2b{background:var(--ink);color:#fff}
+footer{padding:26px 16px 10px;text-align:center;color:var(--mute);font-size:13px}
+footer img{width:150px;display:block;margin:0 auto 10px}
+footer b{color:var(--ink)}
+
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.96) 30%)}
+.cta a{display:flex;align-items:center;justify-content:center;gap:10px;max-width:508px;margin:0 auto;
+  background:var(--verde);color:#062e16;text-decoration:none;font-weight:800;font-size:18px;border-radius:16px;padding:16px;
+  animation:pulsa 2.4s infinite}
+.cta a svg{width:24px;height:24px;fill:currentColor;flex:none}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}60%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* vocale di Stefano */
+.voce{padding:16px 16px 0}
+.voce[hidden]{display:none}
+.voce button{width:100%;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;font:inherit;text-align:left;
+  background:var(--ink);color:#fff;border:0;border-radius:18px;padding:12px 16px 12px 12px;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.voce .ic{width:52px;height:52px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.voce .ic svg{width:24px;height:24px;fill:#fff}
+.voce .ic::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(218,33,40,.6);animation:onda 1.8s infinite}
+.voce.va .ic::after{animation:none;opacity:0}
+@keyframes onda{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.voce b{display:block;font-family:var(--titolo);font-size:26px;line-height:1;text-transform:uppercase;padding-top:3px;position:relative;z-index:1}
+.voce small{display:block;font-size:13px;opacity:.8;position:relative;z-index:1}
+.voce .dur{font-family:var(--titolo);font-size:22px;padding-top:3px;position:relative;z-index:1}
+.voce .pr{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(218,33,40,.35);transition:width .25s linear}
+.voce details{margin-top:8px;font-size:14px;color:var(--mute)}
+.voce summary{cursor:pointer;font-weight:600;color:var(--ink);padding:4px 2px}
+.voce details p{margin:6px 2px 0;font-style:italic}
+
+/* verifica PCD */
+.veicoli label .big{display:block;font-family:var(--titolo);font-size:34px;line-height:1;color:var(--red);padding-top:3px}
+.esito.ok{background:#14833b}
+.esito .pcd{font-size:44px;display:block;line-height:1;margin-top:4px}
+#passo2{display:none;margin-top:18px}
+#passo2.si{display:block}
+#passo2 h3{font-family:var(--titolo);font-size:24px;text-transform:uppercase;margin:0 0 8px;line-height:1;padding-top:3px}
+.mozzo{display:block;width:150px;height:150px;margin:6px auto 4px}
+</style>
+</head>
+<body>
+<a class="avviso" id="avviso" href="#secVerifica">
+  <span><b>Camper su Ducato 250?</b> Scopri il PCD giusto in due tocchi</span><i>↓</i>
+</a>
+<div class="wrap">
+
+<div class="hero">
+  <img src="locandina.jpg" alt="MAK: camper su Fiat Ducato tipo 250, che PCD ha? 5×118 o 5×130. Se sul libretto ci sono solo misure da 15 pollici il PCD è sicuramente 5×118 con mozzo piccolo da 71,1 millimetri. Se c'è anche il 16 dal libretto non si capisce: misura il diametro del mozzo, 71,1 millimetri vuol dire 5×118, 78,1 millimetri vuol dire 5×130." width="2160" height="2700">
+</div>
+
+<!-- resta nascosto finché vocale.mp3 non è online (vedi lo script del vocale in fondo) -->
+<div class="voce" id="voce" hidden>
+  <button type="button" id="voceBtn" aria-label="Ascolta Stefano che spiega la pagina">
+    <span class="pr" id="voceBar"></span>
+    <span class="ic" id="voceIc"><svg viewBox="0 0 24 24"><path id="voceIcona" d="M8 5v14l11-7z"/></svg></span>
+    <span><b>Spiegamelo a voce</b><small>Stefano ti spiega come riconoscerlo in 28 secondi</small></span>
+    <span class="dur" id="voceDur">0:28</span>
+  </button>
+  <audio id="voceAudio" src="vocale.mp3" preload="metadata"></audio>
+  <details><summary>Leggi il testo</summary><p>«Ciao. Ti arriva un camper su Fiat Ducato 250 e non sai se è 5×118 o 5×130? Guarda il libretto: se ci sono solo misure da 15, è sicuramente 5×118. Se c'è anche il 16, il libretto non basta: misura il diametro del mozzo. 71,1 millimetri vuol dire 5×118, 78,1 vuol dire 5×130. Scegli nella pagina, tocca il bottone verde e mi arriva tutto su WhatsApp.»</p></details>
+</div>
+
+<section id="secVerifica">
+  <h2>Cosa c'è sul <em>libretto</em>?</h2>
+  <p class="sub">Guarda le misure di pneumatico omologate.</p>
+  <div class="veicoli">
+    <input type="radio" name="lib" id="l15" value="15">
+    <label for="l15"><span class="big">Solo 15″</span><small>tutte le misure sono da 15 pollici</small></label>
+    <input type="radio" name="lib" id="l16" value="16">
+    <label for="l16"><span class="big">Anche 16″</span><small>c'è almeno una misura da 16 pollici</small></label>
+  </div>
+
+  <div id="passo2">
+    <h3>Misura il <em style="font-style:normal;color:var(--red)">diametro del mozzo</em></h3>
+    <p class="sub">Dal libretto non si capisce: l'unico modo è il calibro sul mozzo.</p>
+    <svg class="mozzo" viewBox="0 0 380 380" aria-hidden="true"><circle cx="190" cy="190" r="170" fill="#f3f4f6" stroke="#14161a" stroke-width="6"/><g fill="#fff" stroke="#14161a" stroke-width="5"><circle cx="190" cy="70" r="17"/><circle cx="304" cy="153" r="17"/><circle cx="260" cy="287" r="17"/><circle cx="120" cy="287" r="17"/><circle cx="76" cy="153" r="17"/></g><circle cx="190" cy="190" r="66" fill="#d9dce1" stroke="#da2128" stroke-width="8"/><line x1="124" y1="190" x2="256" y2="190" stroke="#da2128" stroke-width="5"/><path d="M124 190 l16 -9 v18 z M256 190 l-16 -9 v18 z" fill="#da2128"/></svg>
+    <div class="veicoli">
+      <input type="radio" name="moz" id="m71" value="71">
+      <label for="m71"><span class="big">71,1 mm</span><small>mozzo piccolo</small></label>
+      <input type="radio" name="moz" id="m78" value="78">
+      <label for="m78"><span class="big">78,1 mm</span><small>mozzo grande</small></label>
+    </div>
+  </div>
+
+  <div class="esito" id="esito" aria-live="polite"></div>
+  <p class="altro">Non riesci a misurarlo o hai un dubbio? Scrivimi con una foto del libretto e lo verifichiamo insieme.</p>
+</section>
+
+<section>
+  <h2>Perché <em>conta</em></h2>
+  <div class="perche" style="margin-top:6px">
+    <b>Sbagliare PCD = <em>ruote che non si montano</em></b>
+    <p>Sul Ducato 250 esistono sia il 5×118 sia il 5×130. Con il 16″ sul libretto, un colpo di calibro sul mozzo prima di ordinare ti evita il reso.</p>
+  </div>
+  <table class="dati" style="margin-top:12px">
+    <tr><td>Solo misure da 15″ sul libretto</td><td>5×118 · mozzo 71,1</td></tr>
+    <tr><td>Anche 16″, mozzo 71,1 mm</td><td>5×118</td></tr>
+    <tr><td>Anche 16″, mozzo 78,1 mm</td><td>5×130</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="btns">
+    <a class="btn" href="tel:+393316798961">📞 Chiamami</a>
+    <a class="btn b2b" href="https://b2bshop.makwheels.it/" target="_blank" rel="noopener">🛒 Portale B2B</a>
+  </div>
+</section>
+
+<footer><img src="logo-mak-nero.svg" alt="MAK"><b>Stefano Serafin</b> · Agente MAK · 331 679 8961<br><small>Conteggio anonimo delle visite, senza cookie.</small></footer>
+</div>
+
+<div class="cta"><a id="wa" href="#" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>
+  <span id="waTesto">Scrivimi su WhatsApp</span></a></div>
+
+<script>
+/* Fonte: Stefano Serafin (2026-12-06). Ducato tipo 250: solo 15" = 5x118 mozzo 71,1; con 16" si misura il mozzo (71,1 = 5x118, 78,1 = 5x130). */
+const TELEFONO = "393316798961";
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = id => document.getElementById(id);
+  let lib = "", moz = "", pcd = "";
+
+  function mostra() {
+    const e = $("esito");
+    $("passo2").className = lib === "16" ? "si" : "";
+    if (lib === "15") {
+      pcd = "5×118";
+      e.className = "esito si ok";
+      e.innerHTML = "<b>PCD sicuramente <span class=\"pcd\">5×118</span></b><p>Con le sole misure da 15″ il Ducato 250 ha il mozzo piccolo da 71,1 mm. Nessuna misura da fare.</p>";
+    } else if (lib === "16" && moz) {
+      pcd = moz === "71" ? "5×118" : "5×130";
+      e.className = "esito si ok";
+      e.innerHTML = "<b>Mozzo " + (moz === "71" ? "71,1" : "78,1") + " mm: PCD <span class=\"pcd\">" + pcd + "</span></b><p>" + (moz === "71" ? "Mozzo piccolo: ruote 5×118." : "Mozzo grande: ruote 5×130.") + " Ora puoi scegliere le ruote giuste.</p>";
+    } else {
+      pcd = "";
+      e.className = "esito";
+      e.innerHTML = "";
+    }
+    if (pcd) window.conta && window.conta("ricerca", "libretto " + lib + (moz ? " mozzo " + moz : "") + " → " + pcd);
+    aggiornaWa();
+  }
+  document.querySelectorAll("input[name=lib]").forEach(r => r.addEventListener("change", () => {
+    lib = r.value; moz = "";
+    document.querySelectorAll("input[name=moz]").forEach(x => x.checked = false);
+    mostra();
+    if (lib === "16") setTimeout(() => $("passo2").scrollIntoView({behavior: "smooth", block: "start"}), 50);
+  }));
+  document.querySelectorAll("input[name=moz]").forEach(r => r.addEventListener("change", () => { moz = r.value; mostra(); }));
+
+  function aggiornaWa() {
+    let testo, etichetta;
+    if (pcd) {
+      testo = "Ciao Stefano, ho un camper su *Fiat Ducato 250*:\n• libretto: " + (lib === "15" ? "solo misure da 15\"" : "anche misure da 16\"") +
+        (moz ? "\n• mozzo: " + (moz === "71" ? "71,1" : "78,1") + " mm" : "") +
+        "\n• PCD: *" + pcd + "*\n\nMi prepari una proposta di ruote?";
+      etichetta = "Chiedi le ruote " + pcd + " su WhatsApp";
+    } else {
+      testo = "Ciao Stefano, ho un camper su Fiat Ducato 250 e non so se è 5×118 o 5×130. Mi aiuti a verificarlo?";
+      etichetta = "Scrivimi su WhatsApp";
+    }
+    $("wa").href = "https://wa.me/" + TELEFONO + "?text=" + encodeURIComponent(testo);
+    $("waTesto").textContent = etichetta;
+  }
+
+  $("avviso").addEventListener("click", e => {
+    e.preventDefault();
+    $("secVerifica").scrollIntoView({behavior: "smooth", block: "start"});
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(es => es.forEach(e => $("avviso").classList.toggle("via", e.isIntersecting || e.boundingClientRect.top < 0)), {threshold: [0, .15]})
+      .observe($("secVerifica"));
+  }
+  aggiornaWa();
+});
+</script>
+<script>/* vocale: play/pausa, barra, durata; avvio e ascolto completo vanno al contatore come ricerche */
+document.addEventListener("DOMContentLoaded", () => {
+  const a = document.getElementById("voceAudio"), btn = document.getElementById("voceBtn"), box = document.getElementById("voce");
+  const bar = document.getElementById("voceBar"), dur = document.getElementById("voceDur"), ico = document.getElementById("voceIcona");
+  const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  let contato = false;
+  /* il bottone compare solo se il file del vocale c'è */
+  fetch(a.getAttribute("src").split("?")[0], {method: "HEAD", cache: "no-store"})
+    .then(r => { if (r.ok) box.hidden = false; }).catch(() => {});
+  btn.addEventListener("click", () => {
+    if (a.paused) {
+      a.play();
+      if (!contato && window.conta) { window.conta("ricerca", "vocale avviato"); contato = true; }
+    } else a.pause();
+  });
+  a.addEventListener("play", () => { box.classList.add("va"); ico.setAttribute("d", "M6 5h4v14H6zM14 5h4v14h-4z"); });
+  a.addEventListener("pause", () => { box.classList.remove("va"); ico.setAttribute("d", "M8 5v14l11-7z"); });
+  a.addEventListener("timeupdate", () => {
+    if (!a.duration) return;
+    bar.style.width = (a.currentTime / a.duration * 100) + "%";
+    dur.textContent = mmss(Math.max(0, a.duration - a.currentTime));
+  });
+  a.addEventListener("ended", () => {
+    bar.style.width = "0"; dur.textContent = mmss(a.duration); a.currentTime = 0;
+    if (window.conta) window.conta("ricerca", "vocale ascoltato tutto");
+  });
+});
+</script>
+<script src="/mak-promo/conta.js" defer></script>
+</body>
+</html>

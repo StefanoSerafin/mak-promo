@@ -1,5 +1,5 @@
 /* Generato da _build/dashboard.py: non modificare a mano. */
-const GENERATO = "2026-11-27";
+const GENERATO = "2026-12-06";
 const ARGOMENTI = ["TPMS e diagnosi", "Ruote e montaggio", "Inverno e soccorso NPK", "Officina e consumo", "Portale e servizio"];
 const MIO_DAL = "2026-11-16";
 const CAMPAGNE = [
@@ -543,6 +543,29 @@ const CAMPAGNE = [
   "statica": true,
   "invio_massa": "2026-11-11",
   "conta_dal": "2026-11-11"
+ },
+ {
+  "c": "pcd-ducato-camper",
+  "titolo": "Camper su Ducato 250: 5×118 o 5×130?",
+  "desc": "Il libretto non sempre lo dice. Il mozzo sì: scopri il PCD in due tocchi.",
+  "argomento": "Ruote e montaggio",
+  "archiviata": false,
+  "dal": "2026-12-06",
+  "url": "https://stefanoserafin.github.io/mak-promo/pcd-ducato-camper/",
+  "privata": false,
+  "parole": [
+   "camper",
+   "ducato",
+   "foratura",
+   "interasse",
+   "mozzo",
+   "118",
+   "130",
+   "furgone"
+  ],
+  "statica": true,
+  "invio_massa": null,
+  "conta_dal": "2026-12-07"
  },
  {
   "c": "prossima-fermata-futuro",
