@@ -531,7 +531,7 @@ const CAMPAGNE = [
   "titolo": "MATE MULTIsens+ · promo lancio 14,00 € + IVA",
   "desc": "Il nuovo sensore TPMS universale MATE, dal 9 al 22 novembre: minimo 40 pezzi, spedizione inclusa. Scegli le versioni e ordina su WhatsApp.",
   "argomento": "TPMS e diagnosi",
-  "archiviata": false,
+  "archiviata": true,
   "dal": "2026-11-04",
   "url": "https://stefanoserafin.github.io/mak-promo/multisens-plus/",
   "privata": false,

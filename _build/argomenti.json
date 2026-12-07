@@ -221,6 +221,7 @@
     },
     "multisens-plus": {
       "argomento": "TPMS e diagnosi",
+      "archiviata": true,
       "parole": [
         "sensori",
         "valvole",
