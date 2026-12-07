@@ -572,7 +572,7 @@ const CAMPAGNE = [
   "titolo": "🚆 Prossima fermata: FUTURO",
   "desc": "Una storia in 8 fermate. Il treno dell'IA passa una volta sola: tu sali?",
   "argomento": "Portale e servizio",
-  "archiviata": false,
+  "archiviata": true,
   "dal": "2026-10-26",
   "url": "https://stefanoserafin.github.io/mak-promo/prossima-fermata-futuro/",
   "privata": false,
