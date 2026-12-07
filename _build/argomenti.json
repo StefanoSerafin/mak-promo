@@ -78,6 +78,7 @@
     },
     "black-friday-multisens": {
       "argomento": "TPMS e diagnosi",
+      "archiviata": true,
       "parole": [
         "black friday",
         "sensori",
@@ -316,6 +317,7 @@
     },
     "black-friday-autel-mx": {
       "argomento": "TPMS e diagnosi",
+      "archiviata": true,
       "parole": [
         "black friday",
         "sensori",
@@ -328,6 +330,7 @@
     },
     "black-friday-tool8-huf": {
       "argomento": "TPMS e diagnosi",
+      "archiviata": true,
       "parole": [
         "black friday",
         "tool 8",
@@ -342,6 +345,7 @@
     },
     "black-friday-ts900": {
       "argomento": "TPMS e diagnosi",
+      "archiviata": true,
       "parole": [
         "black friday",
         "ts900",

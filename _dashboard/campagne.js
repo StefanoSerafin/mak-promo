@@ -1,5 +1,5 @@
 /* Generato da _build/dashboard.py: non modificare a mano. */
-const GENERATO = "2026-12-06";
+const GENERATO = "2026-12-07";
 const ARGOMENTI = ["TPMS e diagnosi", "Ruote e montaggio", "Inverno e soccorso NPK", "Officina e consumo", "Portale e servizio"];
 const MIO_DAL = "2026-11-16";
 const CAMPAGNE = [
@@ -144,7 +144,7 @@ const CAMPAGNE = [
   "titolo": "Black Friday · Refill AUTEL MX −15%: 15,70 € + IVA da 20 pezzi",
   "desc": "Dal 26 novembre al 6 dicembre: sensori TPMS AUTEL MX a 15,70 € invece di 18,47 € con il refill da 20 pezzi, anche misti. Ordina su WhatsApp.",
   "argomento": "TPMS e diagnosi",
-  "archiviata": false,
+  "archiviata": true,
   "dal": "2026-11-20",
   "url": "https://stefanoserafin.github.io/mak-promo/black-friday-autel-mx/",
   "privata": false,
@@ -165,7 +165,7 @@ const CAMPAGNE = [
   "titolo": "Black Friday · MULTIsens MP6 a 9,90 € + IVA da 100 pezzi",
   "desc": "Dal 26 novembre al 6 dicembre: sensori TPMS MATE MULTIsens MP6 a 9,90 € con 100 pezzi anche misti, refill da 20 a 15,90 €. Ordina su WhatsApp.",
   "argomento": "TPMS e diagnosi",
-  "archiviata": false,
+  "archiviata": true,
   "dal": "2026-11-19",
   "url": "https://stefanoserafin.github.io/mak-promo/black-friday-multisens/",
   "privata": false,
@@ -185,7 +185,7 @@ const CAMPAGNE = [
   "titolo": "Black Friday · Tool 8 HUF a 238 € + IVA (−15%)",
   "desc": "Dal 26 novembre al 6 dicembre: MATE MA41 con cavo OBD + 8 sensori HUF ECS a 238 € invece di 280 €. Scegli le valvole e ordina su WhatsApp.",
   "argomento": "TPMS e diagnosi",
-  "archiviata": false,
+  "archiviata": true,
   "dal": "2026-11-20",
   "url": "https://stefanoserafin.github.io/mak-promo/black-friday-tool8-huf/",
   "privata": false,
@@ -208,7 +208,7 @@ const CAMPAGNE = [
   "titolo": "Black Friday · AUTEL TS900 −40%: 414 € netti, con SGW FULL 804 €",
   "desc": "Dal 26 novembre al 6 dicembre: TS900 da 690 € a 414 € netti + pacchetto 12 mesi Security Gateway FULL a 390 €. Totale 804 € netti, 24 mesi di aggiornamento inclusi.",
   "argomento": "TPMS e diagnosi",
-  "archiviata": false,
+  "archiviata": true,
   "dal": "2026-11-20",
   "url": "https://stefanoserafin.github.io/mak-promo/black-friday-ts900/",
   "privata": false,
