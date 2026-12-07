@@ -32,10 +32,15 @@ h2 small{font-family:var(--testo);font-size:13px;font-weight:600;color:var(--mut
 [hidden]{display:none!important}
 
 /* interruttore Locandine | Numeri (radio + label) */
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:12px;padding:3px;margin-top:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--card);border-radius:12px;padding:3px;margin-top:12px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label{text-align:center;font-weight:700;font-size:15px;padding:8px 0;border-radius:10px;cursor:pointer;color:var(--mute)}
 .seg input:checked+label{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* Pillole MAK (video YouTube) */
+.pil-intro{font-size:14px;color:var(--mute);margin:14px 0 0}
+.pil .vai img{object-fit:cover;width:44px;height:44px}
+.pil .tx>span{white-space:normal}
 
 /* pillole: radio + label */
 .scelte{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px;margin-top:10px}
@@ -179,6 +184,7 @@ details.arch summary{cursor:pointer;font-family:var(--titolo);font-size:22px;tex
   <div class="seg" role="radiogroup" aria-label="Schermata">
     <input type="radio" name="vista" id="vistaL" value="locandine" checked><label for="vistaL">Locandine</label>
     <input type="radio" name="vista" id="vistaN" value="numeri"><label for="vistaN">Numeri</label>
+    <input type="radio" name="vista" id="vistaP" value="pillole"><label for="vistaP">Pillole MAK</label>
   </div>
 
   <!-- ============ LOCANDINE ============ -->
@@ -200,6 +206,13 @@ details.arch summary{cursor:pointer;font-family:var(--titolo);font-size:22px;tex
   </section>
 
   <!-- ============ NUMERI ============ -->
+  <!-- ============ PILLOLE MAK ============ -->
+  <section id="vPillole" hidden>
+    <p class="pil-intro">I video «Pillole di MAK» su YouTube: copia il link o mandalo su WhatsApp.</p>
+    <h2>Pillole MAK<small id="pilConto"></small></h2>
+    <div id="pillole"></div>
+  </section>
+
   <section id="vNumeri" hidden>
     <div id="pNumTesta"></div>
     <div class="scelte" id="periodi"></div>
@@ -236,6 +249,17 @@ const FRASE_WA = "Ti mando questo modulo interattivo che spiega tutto:";
 const PERIODI = [["oggi", "Oggi"], ["7g", "7 giorni"], ["sett", "Questa settimana"], ["mese", "Questo mese"], ["mesep", "Mese scorso"], ["sempre", "Da sempre"]];
 const GRUPPI = [["giorno", "Giorno"], ["sett", "Settimana"], ["mese", "Mese"]];
 const TIPI = [["apertura", "Aperture"], ["whatsapp", "WhatsApp"], ["chiama", "Chiamate"], ["b2b", "Portale B2B"], ["mail", "Email"], ["ricerca", "Ricerche"], ["vocale", "Vocale avviato"], ["vocale_tutto", "Vocale ascoltato fino in fondo"]];
+const FRASE_PIL = "Ti mando questo video di un minuto che spiega tutto:";
+/* Pillole di MAK su YouTube (in ordine di numero) */
+const PILLOLE = [
+  ["01", "ET e PCD", "Cosa sono e come si leggono su una ruota", "_EkHHRC_n0k"],
+  ["02", "TPMS: 433, 315 e Bluetooth", "Le frequenze dei sensori e perché contano", "gu8nYzev-dY"],
+  ["03", "Il rotolamento del ruotino", "Perché la differenza di diametro conta", "uuLJzBrUzqs"],
+  ["04", "Calze da neve: perché tengono", "Come funzionano e quando usarle", "5x0GDuMMOfs"],
+  ["05a", "Trasformazione NAD: si può fare?", "Quando una misura diversa si può mettere a libretto", "vXcQN_u2eEE"],
+  ["05b", "Trasformazione NAD: come si fa", "I passaggi per mettere le ruote a libretto", "wxq2eyBg9kQ"],
+  ["06", "Camper su Fiat Ducato 250: 5×118 o 5×130?", "Come capire la foratura giusta", "cgUyyo16N48"],
+];
 const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 const CORTI = {"Ruote e montaggio": "Ruote", "Inverno e soccorso NPK": "Inverno NPK", "Officina e consumo": "Officina", "Portale e servizio": "Portale"};
 const ICO_COPIA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8"/></svg>';
@@ -679,6 +703,18 @@ document.addEventListener("DOMContentLoaded", () => {
   $("dimentica").addEventListener("click", () => { chiave = ""; SERIE = null; delete CACHE.clienti; delete CACHE.tutto; mem.del("dash-chiave"); mostraChiave(""); disegnaNumeri(); });
 
   /* =====================================================================
+     PILLOLE MAK: link YouTube da copiare o mandare su WhatsApp
+     ===================================================================== */
+  $("pilConto").textContent = PILLOLE.length;
+  $("pillole").innerHTML = PILLOLE.map(([n, t, d, id]) => {
+    const u = "https://www.youtube.com/shorts/" + id;
+    return '<div class="riga pil"><a class="vai" href="' + u + '" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" width="44" height="44" loading="lazy">' +
+      '<div class="tx"><b><i>' + n + " · " + esc(t) + "</i></b><span>" + esc(d) + "</span></div></a>" +
+      '<button type="button" class="ico cp" data-url="' + u + '" aria-label="Copia link di ' + esc(t) + '">' + ICO_COPIA + "</button>" +
+      '<a class="ico wa" href="https://wa.me/?text=' + encodeURIComponent(FRASE_PIL + "\n" + u) + '" target="_blank" rel="noopener" aria-label="Manda su WhatsApp ' + esc(t) + '">' + ICO_WA + "</a></div>";
+  }).join("");
+
+  /* =====================================================================
      INDIRIZZI: «» elenco · #l/<c> scheda · #numeri · #numeri/<c> · #mio (pannello «Questo dispositivo»)
      ===================================================================== */
   const scorri = {elenco: 0, numeri: 0};
@@ -687,15 +723,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const h = decodeURIComponent(location.hash.replace(/^#/, ""));
     const [testa, c] = h.split("/");
     let nuova, cc = null;
-    if (testa === "numeri") { cc = PER_C[c] ? c : null; nuova = cc ? "numLoc" : "numeri"; }
+    if (testa === "pillole") nuova = "pillole";
+    else if (testa === "numeri") { cc = PER_C[c] ? c : null; nuova = cc ? "numLoc" : "numeri"; }
     else if (testa === "mio") nuova = "numeri";
     else if (testa === "l" && PER_C[c]) { cc = c; nuova = "scheda"; }
     else nuova = "elenco";
     if (pagina === "elenco" || pagina === "numeri") scorri[pagina] = window.scrollY;
     hashPrima = hashOra; hashOra = h;   /* «← indietro» usa la storia del browser solo se si torna proprio lì */
     const numeri = nuova === "numeri" || nuova === "numLoc";
-    $("vLocandine").hidden = numeri; $("vNumeri").hidden = !numeri;
-    $(numeri ? "vistaN" : "vistaL").checked = true;
+    const pil = nuova === "pillole";
+    $("vLocandine").hidden = numeri || pil; $("vNumeri").hidden = !numeri; $("vPillole").hidden = !pil;
+    $(numeri ? "vistaN" : pil ? "vistaP" : "vistaL").checked = true;
     $("pElenco").hidden = nuova !== "elenco"; $("pScheda").hidden = nuova !== "scheda";
     if (nuova === "scheda") { $("pScheda").innerHTML = scheda(PER_C[cc]); preparaStatica(PER_C[cc]); }
     if (numeri) { aperta = cc; if (!caricati) carica(); else disegnaNumeri(); }
@@ -704,7 +742,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (testa === "mio") setTimeout(() => $("disp").scrollIntoView({block: "center"}), 50);
   }
   document.querySelectorAll('input[name="vista"]').forEach(r => r.addEventListener("change", () => {
-    location.hash = r.value === "numeri" ? "numeri" : "";
+    location.hash = r.value === "numeri" || r.value === "pillole" ? r.value : "";
   }));
   window.addEventListener("hashchange", route);
 
