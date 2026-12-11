@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BMW: prima delle ruote, guarda la pinza</title>
+<meta name="description" content="Su molte BMW dal libretto non si capisce se l'auto ha i freni M-Sport o M-Performance: con le pinze rosse o blu la ruota standard tocca. Cerca il tuo modello e, nel dubbio, mandami la foto prima di ordinare.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BMW: prima delle ruote, guarda la pinza">
+<meta property="og:description" content="Pinza rossa o blu = freni M-Sport / M-Performance: sul B2B scegli quella versione. Cerca il tuo modello e, nel dubbio, mandami la foto.">
+<meta property="og:image" content="https://stefanoserafin.github.io/mak-promo/bmw-pinze-m-sport/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://stefanoserafin.github.io/mak-promo/bmw-pinze-m-sport/">
+<meta name="theme-color" content="#da2128">
+<link rel="apple-touch-icon" href="icona.png">
+<style>
+:root{
+  --red:#da2128; --ink:#14161a; --mute:#5d626b; --card:#f3f4f6; --line:#e2e4e8; --bg:#fff; --verde:#25d366; --blu:#1c69d4;
+  --titolo:"DIN Condensed","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;
+  --testo:"Avenir Next",-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--testo);font-size:16px;line-height:1.4}
+body{padding-top:calc(56px + env(safe-area-inset-top));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:540px;margin:0 auto;overflow:hidden}
+h2{font-family:var(--titolo);font-weight:700;font-size:32px;letter-spacing:.5px;margin:0 0 4px;text-transform:uppercase;line-height:1}
+h2 em{font-style:normal;color:var(--red)}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+section{padding:28px 16px 6px}
+
+.hero{position:relative;overflow:hidden;line-height:0}
+.hero img{width:100%;height:auto;display:block}
+
+.avviso{position:fixed;top:0;left:0;right:0;z-index:25;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;line-height:1.3;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .35s}
+.avviso span{max-width:470px}
+.avviso i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;animation:giu 1.6s infinite}
+@keyframes giu{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.avviso.via{transform:translateY(-110%)}
+#secModello{scroll-margin-top:10px}
+
+/* ricerca modello: select nativo (tocco sicuro su iPhone) */
+label.f{display:block;font-size:13px;color:var(--mute);margin:0 0 6px;text-transform:uppercase;letter-spacing:1px}
+select{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:13px 12px;-webkit-appearance:none;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+select:focus{outline:none;border-color:var(--red)}
+.esito{margin-top:14px;border-radius:16px;padding:16px;display:none}
+.esito.si{display:block}
+.esito.rischio{background:var(--red);color:#fff}
+.esito.no{background:var(--card);color:var(--ink)}
+.esito b{display:block;font-family:var(--titolo);font-size:28px;line-height:1;text-transform:uppercase;padding-top:3px}
+.esito p{margin:8px 0 0;font-size:15px}
+.esito .voceb2b{display:inline-block;margin-top:10px;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.esito .voceb2b small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.altro{font-size:14px;color:var(--mute);margin:12px 0 0}
+
+/* pinze */
+.pinze{display:grid;gap:12px}
+.pz{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:10px;border-left:6px solid var(--c)}
+.pz img{width:120px;height:120px;object-fit:cover;border-radius:10px;display:block}
+.pz b{display:flex;align-items:center;gap:8px;font-family:var(--titolo);font-size:26px;line-height:1;text-transform:uppercase;padding-top:3px}
+.pz b i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;margin-top:-3px}
+.pz p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.pz p strong{color:var(--ink)}
+.zoom{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:16px}
+.zoom.on{display:flex}
+.zoom img{max-width:100%;max-height:100%;height:auto;border-radius:10px}
+
+/* passi */
+.passi{list-style:none;margin:0;padding:0;counter-reset:p}
+.passi li{counter-increment:p;position:relative;padding:12px 0 12px 54px;border-bottom:1px solid var(--line);font-size:15px}
+.passi li::before{content:counter(p);position:absolute;left:0;top:10px;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;
+  font-family:var(--titolo);font-size:24px;display:flex;align-items:center;justify-content:center;padding-top:3px}
+.passi li b{display:block;font-family:var(--titolo);font-size:22px;line-height:1;text-transform:uppercase;padding-top:2px}
+.perche{background:var(--ink);color:#fff;border-radius:16px;padding:16px;margin-top:16px}
+.perche b{display:block;font-family:var(--titolo);font-size:26px;line-height:1;text-transform:uppercase;padding-top:3px;color:#fff}
+.perche b em{font-style:normal;color:var(--red)}
+.perche p{margin:8px 0 0;font-size:15px;opacity:.9}
+
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:14px;padding:15px 10px;font-weight:600}
+.btn.b2b{background:var(--ink);color:#fff}
+footer{padding:26px 16px 10px;text-align:center;color:var(--mute);font-size:13px}
+footer img{width:150px;display:block;margin:0 auto 10px}
+footer b{color:var(--ink)}
+footer a{color:var(--mute)}
+
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.96) 30%)}
+.cta a{display:flex;align-items:center;justify-content:center;gap:10px;max-width:508px;margin:0 auto;
+  background:var(--verde);color:#062e16;text-decoration:none;font-weight:800;font-size:18px;border-radius:16px;padding:16px;
+  animation:pulsa 2.4s infinite}
+.cta a svg{width:24px;height:24px;fill:currentColor;flex:none}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}60%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* vocale di Stefano */
+.voce{padding:16px 16px 0}
+.voce[hidden]{display:none}
+.voce button{width:100%;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;font:inherit;text-align:left;
+  background:var(--ink);color:#fff;border:0;border-radius:18px;padding:12px 16px 12px 12px;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.voce .ic{width:52px;height:52px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.voce .ic svg{width:24px;height:24px;fill:#fff}
+.voce .ic::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(218,33,40,.6);animation:onda 1.8s infinite}
+.voce.va .ic::after{animation:none;opacity:0}
+@keyframes onda{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.voce b{display:block;font-family:var(--titolo);font-size:26px;line-height:1;text-transform:uppercase;padding-top:3px;position:relative;z-index:1}
+.voce small{display:block;font-size:13px;opacity:.8;position:relative;z-index:1}
+.voce .dur{font-family:var(--titolo);font-size:22px;padding-top:3px;position:relative;z-index:1}
+.voce .pr{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(218,33,40,.35);transition:width .25s linear}
+.voce details{margin-top:8px;font-size:14px;color:var(--mute)}
+.voce summary{cursor:pointer;font-weight:600;color:var(--ink);padding:4px 2px}
+.voce details p{margin:6px 2px 0;font-style:italic}
+</style>
+</head>
+<body>
+<a class="avviso" id="avviso" href="#secModello">
+  <span><b>Ruote per una BMW?</b> Cerca il modello: ti dico se c'è da guardare la pinza</span><i>↓</i>
+</a>
+<div class="wrap">
+
+<div class="hero">
+  <img src="locandina.jpg" alt="MAK, attenzione BMW: prima di ordinare le ruote guarda la pinza. Su molte BMW dal libretto non si capisce che freni monta l'auto; con le pinze M la ruota standard ci sbatte contro. Pinza di serie grigia o nera: versione base. Pinza blu: freni M-Sport. Pinza rossa: freni M-Performance. 01 Guarda: pinza rossa o blu vuol dire freni M-Sport o M-Performance. 02 Scegli: sul B2B la versione M-Sport / M-Performance, non la base. 03 Nel dubbio: mandami la foto della ruota prima di ordinare. Ruota montata, reso impossibile." width="2160" height="2700">
+</div>
+
+<!-- resta nascosto finché vocale.mp3 non è online (vedi lo script del vocale in fondo) -->
+<div class="voce" id="voce" hidden>
+  <button type="button" id="voceBtn" aria-label="Ascolta Stefano che spiega la pagina">
+    <span class="pr" id="voceBar"></span>
+    <span class="ic" id="voceIc"><svg viewBox="0 0 24 24"><path id="voceIcona" d="M8 5v14l11-7z"/></svg></span>
+    <span><b>Spiegamelo a voce</b><small>Stefano ti spiega il problema in 30 secondi</small></span>
+    <span class="dur" id="voceDur">0:30</span>
+  </button>
+  <audio id="voceAudio" src="vocale.mp3" preload="metadata"></audio>
+  <details><summary>Leggi il testo</summary><p>«Ciao, ti spiego un problema che con le BMW capita più spesso di quanto pensi. Su molti modelli, dalla Serie 1 alla X1, esiste il pacchetto freni M-Sport o M-Performance, e dal libretto non si vede. Quelle pinze sono più grandi e una ruota normale ci sbatte contro. Prima di ordinare guarda la pinza: se è blu o rossa, sul B2B scegli la versione M-Sport. Cerca il tuo modello qui sotto e, se hai un dubbio, tocca il bottone verde e mandami la foto della ruota.»</p></details>
+</div>
+
+<section id="secModello">
+  <h2>La tua BMW è <em>a rischio</em>?</h2>
+  <p class="sub">Cerca il modello nell'elenco dell'ufficio tecnico MAK.</p>
+  <label class="f" for="modello">Modello BMW</label>
+  <select id="modello"><option value="">Scegli il modello…</option></select>
+  <div class="esito" id="esito" aria-live="polite"></div>
+  <p class="altro">Elenco dell'ufficio tecnico MAK aggiornato all'11/12/2026.</p>
+</section>
+
+<section>
+  <h2>Come riconosco <em>la pinza</em></h2>
+  <p class="sub">Guardala tra le razze della ruota anteriore. Tocca la foto per ingrandirla.</p>
+  <div class="pinze">
+    <div class="pz" style="--c:#8a8f98"><img src="pinza-standard.jpg" alt="Ruota BMW con pinza freno di serie, scura" data-zoom loading="lazy"><div><b><i></i>Pinza di serie</b><p>Grigia o nera: <strong>versione base</strong>, va la ruota standard.</p></div></div>
+    <div class="pz" style="--c:var(--blu)"><img src="pinza-blu.jpg" alt="Ruota BMW con pinza freno blu M-Sport" data-zoom loading="lazy"><div><b><i></i>Pinza blu</b><p>Freni <strong>M&#8209;Sport</strong>: sul B2B scegli la versione M&#8209;Sport / M&#8209;Performance.</p></div></div>
+    <div class="pz" style="--c:var(--red)"><img src="pinza-rossa.jpg" alt="Ruota BMW X1 con pinza freno rossa con la M" data-zoom loading="lazy"><div><b><i></i>Pinza rossa</b><p>Freni <strong>M&#8209;Performance</strong>: sul B2B scegli la versione M&#8209;Sport / M&#8209;Performance.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Prima di <em>ordinare</em></h2>
+  <ol class="passi">
+    <li><b>Guarda la pinza</b>Rossa o blu: l'auto ha i freni M-Sport o M-Performance, più grandi di quelli di serie.</li>
+    <li><b>Scegli la versione giusta</b>Sul B2B la stessa BMW ha più voci: prendi «M-Sport / M-Performance», non quella base.</li>
+    <li><b>Nel dubbio, la foto</b>Mandami la foto della ruota con la pinza: ti confermo io la scelta prima che ordini.</li>
+  </ol>
+  <div class="perche">
+    <b>Perché <em>conta</em></b>
+    <p>La ruota sbagliata te ne accorgi solo quando la monti: tocca la pinza. E una ruota già montata non si può più rendere.</p>
+  </div>
+</section>
+
+<section>
+  <div class="btns">
+    <a class="btn" href="tel:+393316798961">📞 Chiamami</a>
+    <a class="btn b2b" href="https://b2bshop.makwheels.it/" target="_blank" rel="noopener">🛒 Portale B2B</a>
+  </div>
+</section>
+
+<footer><img src="logo-mak-nero.svg" alt="MAK"><b>Stefano Serafin</b> · Consulente MAK · 331 679 8961<br><small>Foto da Wikimedia Commons, ritagliate:
+  <a href="https://commons.wikimedia.org/wiki/File:BMW_G70_740i_sDrive_M_Sport_Black_Sapphire_Metallic_(116).jpg" target="_blank" rel="noopener">Damian B Oh</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-SA 4.0</a>),
+  <a href="https://commons.wikimedia.org/wiki/File:BMW_M235i_Wheel.jpg" target="_blank" rel="noopener">Chris Favero</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.it" target="_blank" rel="noopener">CC BY-SA 2.0</a>),
+  <a href="https://commons.wikimedia.org/wiki/File:BMW_U11_X1_M35i_DSC_9814.jpg" target="_blank" rel="noopener">Alexander Migl</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-SA 4.0</a>).<br>Conteggio anonimo delle visite, senza cookie.</small></footer>
+</div>
+
+<div class="zoom" id="zoom"><img id="zoomImg" alt=""></div>
+
+<div class="cta"><a id="wa" href="#" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>
+  <span id="waTesto">Mandami la foto della pinza</span></a></div>
+
+<script>
+/* Fonte: elenco ufficio tecnico MAK, 11/12/2026. 35 voci.
+   f = famiglia, n = modello, t = tipo, a = anni, b = nome della voce nel configuratore B2B.
+   Per aggiornare: sostituire le righe e cambiare la data qui e nella pagina. */
+const BMW = [
+  {"f": "Serie 1", "n": "Serie 1 M-Performance", "t": "1K4 (F20)", "a": "2015–2018", "b": "Serie 1 M-Performance"},
+  {"f": "Serie 1", "n": "Serie 1 M-Performance 3 porte", "t": "1K2 (F21)", "a": "2015–2018", "b": "Serie 1 M-Performance (3 Porte)"},
+  {"f": "Serie 1", "n": "Serie 1 M-Performance Cabrio - Coupé", "t": "1C", "a": "08/2011–2018", "b": "Serie 1 M-Performance Cabrio - Coupe"},
+  {"f": "Serie 1", "n": "Serie 1 M-Sport/M-Performance", "t": "F1H (F40)", "a": "09/2019–2024", "b": "Serie 1 M-SPORT/M-PERFORMANCE"},
+  {"f": "Serie 1", "n": "Serie 1 M-Sport/M-Performance", "t": "F7 (F70)", "a": "dal 2024", "b": "Serie 1 M-SPORT/M-PERFORMANCE"},
+  {"f": "Serie 2", "n": "Serie 2 Gran Coupé M-Performance", "t": "F2GC (F44)", "a": "2020–2024", "b": "SERIE 2 GRAN COUPE M-PERFORMANCE (F2GC F44)"},
+  {"f": "Serie 2", "n": "Serie 2 Gran Coupé M-Performance", "t": "F7 (F74)", "a": "dal 2024", "b": "Serie 2 GRAN COUPE M-PERFORMANCE (F7 F74)"},
+  {"f": "Serie 2", "n": "Serie 2 M-Performance", "t": "1C (F22-F23)", "a": "2014–2021", "b": "SERIE 2 M-PERFORMANCE (1C F22-F23)"},
+  {"f": "Serie 3", "n": "Serie 3 M-Performance", "t": "3L (F30)", "a": "2012–2018", "b": "Serie 3 M-Performance"},
+  {"f": "Serie 3", "n": "Serie 3 M-Performance Coupé - Cabrio", "t": "3C", "a": "2012–2018", "b": "Serie 3 M-Performance Coupe - Cabrio"},
+  {"f": "Serie 3", "n": "Serie 3 M-Performance Touring", "t": "3K - 3K-N1 (F31)", "a": "2012–2018", "b": "Serie 3 M-Performance Touring"},
+  {"f": "Serie 3", "n": "Serie 3 M-Performance X-Drive", "t": "3L (F30)", "a": "2012–2018", "b": "Serie 3 M-Performance X-Drive"},
+  {"f": "Serie 3", "n": "Serie 3 M-Performance X-Drive Touring", "t": "3K - 3K-N1 (F31)", "a": "2012–2018", "b": "Serie 3 M-Performance X-Drive Touring"},
+  {"f": "Serie 4", "n": "Serie 4 Cabrio M-Performance", "t": "3C (F33)", "a": "02/2014–2019", "b": "Serie 4 Cabrio M-Performance"},
+  {"f": "Serie 4", "n": "Serie 4 Coupé M-Performance", "t": "3C (F32)", "a": "08/2013–2019", "b": "Serie 4 Coupe M-Performance"},
+  {"f": "Serie 4", "n": "Serie 4 Gran Coupé M-Performance", "t": "3C (F36)", "a": "02/2014–2019", "b": "Serie 4 Gran Coupe M-Performance"},
+  {"f": "Serie 5", "n": "Serie 5 M-Performance", "t": "5L (F10)", "a": "04/2010–2016", "b": "Serie 5 M-Performance"},
+  {"f": "Serie 5", "n": "Serie 5 M-Performance", "t": "G5L (G30)", "a": "2017–2022", "b": "Serie 5 M-Performance"},
+  {"f": "Serie 5", "n": "Serie 5 M-Performance Touring", "t": "5K - K-N1 (F11)", "a": "04/2010–2016", "b": "Serie 5 M-Performance Touring"},
+  {"f": "Serie 5", "n": "Serie 5 M-Performance Touring", "t": "G5K (G31)", "a": "2017–2022", "b": "Serie 5 M-Performance Touring"},
+  {"f": "Serie 5", "n": "Serie 5 X-Drive M-Performance", "t": "5L (F10)", "a": "04/2010–2016", "b": "Serie 5 X-Drive M-Performance"},
+  {"f": "Serie 5", "n": "Serie 5 X-Drive M-Performance", "t": "G5L (G30)", "a": "2017–2022", "b": "Serie 5 X-Drive M-Performance"},
+  {"f": "Serie 5", "n": "Serie 5 X-Drive Touring M-Performance", "t": "5K - K-N1 (F11)", "a": "04/2010–2016", "b": "Serie 5 X-Drive Touring M-Performance"},
+  {"f": "Serie 5", "n": "Serie 5 X-Drive Touring M-Performance", "t": "G5K (G31)", "a": "2017–2022", "b": "Serie 5 X-Drive Touring M-Performance"},
+  {"f": "Serie 7", "n": "Serie 7 (730 - 740) M-Performance", "t": "7L (G11-G12)", "a": "10/2015–2022", "b": "Serie 7 (730 - 740) M-Performance"},
+  {"f": "Serie 7", "n": "Serie 7 (750) M-Performance", "t": "7L (G11-G12)", "a": "10/2015–2022", "b": "Serie 7 (750) M-Performance"},
+  {"f": "X1", "n": "X1 M-Sport/M-Performance", "t": "F1X (F48)", "a": "2017–2023", "b": "X1 M-SPORT/M-PERFORMANCE"},
+  {"f": "X1", "n": "X1 M-Sport/M-Performance", "t": "U1X (U11)", "a": "dal 2024", "b": "X1 M-SPORT/M-PERFORMANCE"},
+  {"f": "iX1", "n": "iX1 M-Sport/M-Performance", "t": "U1X (U11)", "a": "dal 2024", "b": "iX1 M-SPORT/M-PERFORMANCE"},
+  {"f": "X2", "n": "X2 M-Sport/M-Performance", "t": "F2X (F39)", "a": "2019–2023", "b": "X2 M-SPORT/M-PERFORMANCE"},
+  {"f": "X2", "n": "X2 M-Sport/M-Performance", "t": "U2X (U10)", "a": "dal 2024", "b": "X2 M-SPORT/M-PERFORMANCE"},
+  {"f": "iX2", "n": "iX2 M-Sport/M-Performance", "t": "U2X (U10)", "a": "dal 2024", "b": "iX2 M-SPORT/M-PERFORMANCE"},
+  {"f": "X5", "n": "X5 M-Performance", "t": "X5 (F15)", "a": "2014–2018", "b": "X5 M PERFORMANCE (X5)"},
+  {"f": "X6", "n": "X6 M-Performance", "t": "X6 (F16)", "a": "2014–2019", "b": "X6 M PERFORMANCE (X6)"},
+  {"f": "Z4", "n": "Z4 M-Performance", "t": "G4Z (G29)", "a": "dal 2019", "b": "Z4 M-PERFORMANCE"},
+];
+const TELEFONO = "393316798961";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = id => document.getElementById(id);
+  const sel = $("modello");
+  let scelto = null;
+  const base = r => r.n.replace(/\s*M-(Sport\/M-)?Performance/, "");
+
+  /* menu raggruppato per famiglia */
+  const famiglie = [...new Set(BMW.map(r => r.f))];
+  famiglie.forEach(f => {
+    const g = document.createElement("optgroup");
+    g.label = f;
+    BMW.forEach((r, i) => {
+      if (r.f !== f) return;
+      const o = document.createElement("option");
+      o.value = i;
+      o.textContent = r.n + " · " + r.t + " · " + r.a;
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+  });
+  const g = document.createElement("optgroup"); g.label = "Altro";
+  const o = document.createElement("option"); o.value = "no"; o.textContent = "La mia BMW non è in elenco"; g.appendChild(o);
+  sel.appendChild(g);
+
+  sel.addEventListener("change", () => {
+    const v = sel.value, e = $("esito");
+    if (v === "") { scelto = null; e.className = "esito"; aggiornaWa(); return; }
+    if (v === "no") {
+      scelto = "no";
+      e.className = "esito si no";
+      e.innerHTML = "<b>Non è tra quelle segnalate</b><p>L'ufficio tecnico MAK non la segnala. Se però la pinza è <strong>rossa o blu</strong>, mandami lo stesso la foto della ruota prima di ordinare.</p>";
+      window.conta && window.conta("ricerca", "BMW non in elenco");
+    } else {
+      const r = BMW[+v];
+      scelto = r;
+      e.className = "esito si rischio";
+      e.innerHTML = "<b>Attenzione: guarda la pinza</b><p>La " + base(r) + ", tipo " + r.t + ", " + r.a + ", esiste anche con i freni M-Sport / M-Performance. Se la pinza è <strong>rossa o blu</strong>, sul B2B scegli la versione M-Sport / M-Performance, non quella base.</p>" +
+        "<span class=\"voceb2b\"><small>Sul B2B la voce si chiama</small>" + r.b + "</span>";
+      window.conta && window.conta("ricerca", r.n + " " + r.t);
+    }
+    aggiornaWa();
+  });
+
+  function aggiornaWa() {
+    let testo;
+    if (scelto && scelto !== "no") {
+      testo = "Ciao Stefano, devo ordinare ruote per una *BMW " + base(scelto) + "*, tipo " + scelto.t + ", " + scelto.a + ".\nTi mando la foto della ruota con la pinza per conferma.";
+    } else if (scelto === "no") {
+      testo = "Ciao Stefano, devo ordinare ruote per una *BMW* che non è nell'elenco.\nModello: \nTi mando la foto della ruota con la pinza per conferma.";
+    } else {
+      testo = "Ciao Stefano, devo ordinare ruote per una *BMW*.\nModello: \nTi mando la foto della ruota con la pinza per conferma.";
+    }
+    $("wa").href = "https://wa.me/" + TELEFONO + "?text=" + encodeURIComponent(testo);
+  }
+
+  /* foto ingrandite */
+  document.querySelectorAll("[data-zoom]").forEach(img => img.addEventListener("click", () => {
+    $("zoomImg").src = img.src; $("zoomImg").alt = img.alt; $("zoom").classList.add("on");
+  }));
+  $("zoom").addEventListener("click", () => $("zoom").classList.remove("on"));
+
+  $("avviso").addEventListener("click", e => {
+    e.preventDefault();
+    $("secModello").scrollIntoView({behavior: "smooth", block: "start"});
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(es => es.forEach(e => $("avviso").classList.toggle("via", e.isIntersecting || e.boundingClientRect.top < 0)), {threshold: [0, .15]})
+      .observe($("secModello"));
+  }
+
+  aggiornaWa();
+});
+</script>
+<script>/* vocale: play/pausa, barra, durata; avvio e ascolto completo vanno al contatore come ricerche */
+document.addEventListener("DOMContentLoaded", () => {
+  const a = document.getElementById("voceAudio"), btn = document.getElementById("voceBtn"), box = document.getElementById("voce");
+  const bar = document.getElementById("voceBar"), dur = document.getElementById("voceDur"), ico = document.getElementById("voceIcona");
+  const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  let contato = false;
+  /* il bottone compare solo se il file del vocale c'è */
+  fetch(a.getAttribute("src").split("?")[0], {method: "HEAD", cache: "no-store"})
+    .then(r => { if (r.ok) box.hidden = false; }).catch(() => {});
+  btn.addEventListener("click", () => {
+    if (a.paused) {
+      a.play();
+      if (!contato && window.conta) { window.conta("ricerca", "vocale avviato"); contato = true; }
+    } else a.pause();
+  });
+  a.addEventListener("play", () => { box.classList.add("va"); ico.setAttribute("d", "M6 5h4v14H6zM14 5h4v14h-4z"); });
+  a.addEventListener("pause", () => { box.classList.remove("va"); ico.setAttribute("d", "M8 5v14l11-7z"); });
+  a.addEventListener("timeupdate", () => {
+    if (!a.duration) return;
+    bar.style.width = (a.currentTime / a.duration * 100) + "%";
+    dur.textContent = mmss(Math.max(0, a.duration - a.currentTime));
+  });
+  a.addEventListener("ended", () => {
+    bar.style.width = "0"; dur.textContent = mmss(a.duration); a.currentTime = 0;
+    if (window.conta) window.conta("ricerca", "vocale ascoltato tutto");
+  });
+});
+</script>
+<script src="/mak-promo/conta.js" defer></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* Generato da _build/dashboard.py: non modificare a mano. */
-const GENERATO = "2026-12-07";
+const GENERATO = "2026-12-11";
 const ARGOMENTI = ["TPMS e diagnosi", "Ruote e montaggio", "Inverno e soccorso NPK", "Officina e consumo", "Portale e servizio"];
 const MIO_DAL = "2026-11-16";
 const CAMPAGNE = [
@@ -225,6 +225,30 @@ const CAMPAGNE = [
   "statica": true,
   "invio_massa": "2026-11-26",
   "conta_dal": "2026-11-26"
+ },
+ {
+  "c": "bmw-pinze-m-sport",
+  "titolo": "BMW: prima delle ruote, guarda la pinza",
+  "desc": "Pinza rossa o blu = freni M-Sport / M-Performance: sul B2B scegli quella versione. Cerca il tuo modello e, nel dubbio, mandami la foto.",
+  "argomento": "Ruote e montaggio",
+  "archiviata": false,
+  "dal": "2026-12-11",
+  "url": "https://stefanoserafin.github.io/mak-promo/bmw-pinze-m-sport/",
+  "privata": false,
+  "parole": [
+   "freni",
+   "pinze",
+   "pinza",
+   "M Sport",
+   "M Performance",
+   "X1",
+   "X2",
+   "reso",
+   "BMW"
+  ],
+  "statica": true,
+  "invio_massa": null,
+  "conta_dal": "2026-12-12"
  },
  {
   "c": "bulloneria-auto",

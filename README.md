@@ -327,3 +327,10 @@ Dal 2026-11-05 le locandine dei colleghi le cura Matteo Varietà sul suo GitHub.
 - Conto alla rovescia: prima del 26/11 conta alla partenza (un ordine da 100 esce già a 9,90 con «dal 26 novembre»), poi alla fine; dopo il 6/12 la fascia da 9,90 si spegne, resta il refill e il timer dice «Chiedimi le offerte attive».
 - Grafica ufficiale MAK (`../Locandine/black-friday-multisens/grafica/originale-mak.png`): nella locandina solo titolo, date, fumetto Black Friday e spia TPMS. Non usare il riquadro del sensore (dice «vecchia gamma» e mostra l'MP-1) né quelli Autel/ECS e HUF: **Autel avrà una locandina dedicata** (Stefano, 2026-11-19).
 - Locandina: `../Locandine/black-friday-multisens/locandina.html`. Anteprima: `_build/anteprima-black-friday-multisens.html`; icona: `_build/icona-black-friday-multisens.html`. Vocale 28,5 s e volto (video HeyGen 9997ccdf…) dal 2026-11-19.
+
+## bmw-pinze-m-sport (BMW con freni M-Sport / M-Performance, senza scadenza)
+
+- Nasce da un reso di ruote per X1 che toccavano le pinze rosse (novembre 2026). Stefano manda il link uno a uno quando un cliente chiede un preventivo per una BMW dell'elenco, senza broadcast. Regola sulla pagina: «pinza rossa o blu → sul B2B la versione M-Sport / M-Performance; nel dubbio mandami la foto».
+- Ricerca: `<select>` raggruppato per famiglia sulla costante `BMW` dentro la pagina. Sono le 35 voci dell'elenco dell'ufficio tecnico MAK (11/12/2026; fonte in `../Locandine/bmw-pinze-m-sport/`), senza i codici interni del configuratore; `b` è il nome della voce nel B2B. Per «La mia BMW non è in elenco» non si dà il via libera: c'è l'invito a mandare la foto. Il bottone verde manda modello, tipo e anni con la richiesta di verifica.
+- Foto vere da Wikimedia Commons (CC BY-SA), crediti nel footer e in piccolo sulla locandina.
+- Vocale: testo da approvare in `../Locandine/testi-vocali.md`; il bottone compare da solo quando c'è `vocale.mp3`. Locandina: `../Locandine/bmw-pinze-m-sport/locandina.html`. Anteprima: `_build/anteprima-bmw-pinze-m-sport.html`; icona: `_build/icona-bmw-pinze-m-sport.html`.
