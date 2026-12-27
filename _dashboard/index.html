@@ -45,7 +45,7 @@ h2 small{font-family:var(--testo);font-size:13px;font-weight:600;color:var(--mut
 /* App: tessera col marchio al posto dell'anteprima */
 .app .sig{width:44px;height:44px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--titolo);font-weight:700;font-size:15px;letter-spacing:.5px;padding-top:2px;box-sizing:border-box}
 .app .tx>span{white-space:normal}
-.app .vuota{width:44px;height:44px}
+.app .vuota,.pil .vuota{width:44px;height:44px}
 .tag.pin{background:var(--card);color:var(--mute)}
 
 /* pillole: radio + label */
@@ -218,6 +218,9 @@ details.arch summary{cursor:pointer;font-family:var(--titolo);font-size:22px;tex
     <p class="pil-intro">I video «Pillole di MAK» su YouTube: copia il link o mandalo su WhatsApp.</p>
     <h2>Pillole MAK<small id="pilConto"></small></h2>
     <div id="pillole"></div>
+    <h2>Jingle<small id="jinConto"></small></h2>
+    <p class="pil-intro">Uso interno: da non mandare ai clienti finché non sono sistemati i diritti Suno.</p>
+    <div id="jingle"></div>
   </section>
 
   <!-- ============ APP ============ -->
@@ -275,6 +278,16 @@ const PILLOLE = [
   ["05a", "Trasformazione NAD: si può fare?", "Quando una misura diversa si può mettere a libretto", "4w7onfIJpg4"],
   ["05b", "Trasformazione NAD: come si fa", "I passaggi per mettere le ruote a libretto", "v2Eo2UZI5DA"],
   ["06", "Camper su Fiat Ducato 250: 5×118 o 5×130?", "Come capire la foratura giusta", "dbv98yKVEpU"],
+];
+/* Jingle su YouTube («Non in elenco»), stesso ordine delle Pillole. Senza WhatsApp finché non ci sono i diritti Suno. */
+const JINGLE = [
+  ["01", "Due numeri", "ET e PCD", "0uR9o5nSQQ0"],
+  ["02", "Quattro-tre-tre", "Sensori TPMS: 433, 315 e Bluetooth", "u7oXH1RqeNM"],
+  ["03", "Neve su neve", "Calze da neve", "QI-vZkShfr0"],
+  ["04", "Settantuno virgola uno", "Camper su Fiat Ducato 250", "kJh9zxr9faI"],
+  ["05", "Tre condizioni", "Trasformazione NAD: si può fare?", "rtOKTiD-Mqw"],
+  ["05b", "Come si fa", "Trasformazione NAD: i passaggi", "zecAcG-wqo8"],
+  ["06", "Il ruotino giusto", "Kit ruota di scorta", "HG7xkvX-lZs"],
 ];
 const FRASE_APP = "Ti mando questa app che ti può servire:";
 /* Web app di Stefano (fonte: Mak/DOVE-STA.md). [marchio, nome, a cosa serve, link, per i clienti?]
@@ -743,13 +756,16 @@ document.addEventListener("DOMContentLoaded", () => {
      PILLOLE MAK: link YouTube da copiare o mandare su WhatsApp
      ===================================================================== */
   $("pilConto").textContent = PILLOLE.length;
-  $("pillole").innerHTML = PILLOLE.map(([n, t, d, id]) => {
+  const rigaVideo = wa => ([n, t, d, id]) => {
     const u = "https://www.youtube.com/shorts/" + id;
     return '<div class="riga pil"><a class="vai" href="' + u + '" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" width="44" height="44" loading="lazy">' +
       '<div class="tx"><b><i>' + n + " · " + esc(t) + "</i></b><span>" + esc(d) + "</span></div></a>" +
       '<button type="button" class="ico cp" data-url="' + u + '" aria-label="Copia link di ' + esc(t) + '">' + ICO_COPIA + "</button>" +
-      '<a class="ico wa" href="https://wa.me/?text=' + encodeURIComponent(FRASE_PIL + "\n" + u) + '" target="_blank" rel="noopener" aria-label="Manda su WhatsApp ' + esc(t) + '">' + ICO_WA + "</a></div>";
-  }).join("");
+      (wa ? '<a class="ico wa" href="https://wa.me/?text=' + encodeURIComponent(FRASE_PIL + "\n" + u) + '" target="_blank" rel="noopener" aria-label="Manda su WhatsApp ' + esc(t) + '">' + ICO_WA + "</a>" : '<span class="vuota"></span>') + "</div>";
+  };
+  $("pillole").innerHTML = PILLOLE.map(rigaVideo(true)).join("");
+  $("jinConto").textContent = JINGLE.length;
+  $("jingle").innerHTML = JINGLE.map(rigaVideo(false)).join("");
 
   /* =====================================================================
      APP: link alle web app, WhatsApp solo per quelle da mandare ai clienti
